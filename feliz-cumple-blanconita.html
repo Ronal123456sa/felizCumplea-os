@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños, mi Blanconita 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#ff5c8a; --rosa-claro:#ffc2d4; --vino:#3a0d24; --dorado:#ffd98e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,sans-serif;
+    background:radial-gradient(ellipse at top,#6b1a42 0%,#3a0d24 45%,#16040d 100%);
+    color:#fff; overflow-x:hidden; min-height:100vh;
+  }
+  canvas#fondo{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* ---------- SOBRE ---------- */
+  #intro{
+    position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:28px;
+    background:radial-gradient(ellipse at center,#5a1538 0%,#1c0510 100%);
+    transition:opacity 1s ease, visibility 1s;
+  }
+  #intro.oculto{opacity:0;visibility:hidden}
+  .sobre{
+    position:relative;width:260px;height:170px;cursor:pointer;
+    animation:latir 1.6s ease-in-out infinite;
+  }
+  .sobre .cuerpo{
+    position:absolute;inset:0;background:linear-gradient(135deg,#ffd1df,#ff9ab8);
+    border-radius:10px;box-shadow:0 20px 50px rgba(255,92,138,.45);
+  }
+  .sobre .solapa{
+    position:absolute;top:0;left:0;width:0;height:0;
+    border-left:130px solid transparent;border-right:130px solid transparent;
+    border-top:95px solid #ff7aa2;transform-origin:top;transition:transform .8s ease;z-index:2;
+  }
+  .sobre.abierto .solapa{transform:rotateX(180deg)}
+  .sello{
+    position:absolute;left:50%;top:78px;transform:translate(-50%,-50%);
+    font-size:46px;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));
+  }
+  .toca{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--rosa-claro);opacity:.85;animation:parpadeo 2s infinite}
+  @keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes parpadeo{50%{opacity:.35}}
+
+  /* ---------- CONTENIDO ---------- */
+  main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:60px 22px 90px;text-align:center}
+  .aparece{opacity:0;transform:translateY(30px);transition:all 1.1s cubic-bezier(.2,.8,.2,1)}
+  .aparece.visible{opacity:1;transform:none}
+
+  .pre{letter-spacing:6px;text-transform:uppercase;font-size:13px;color:var(--rosa-claro)}
+  h1{
+    font-family:'Great Vibes',cursive;font-weight:400;
+    font-size:clamp(58px,12vw,120px);line-height:1;margin:14px 0 4px;
+    background:linear-gradient(90deg,#ffd98e,#ff8fb1,#fff,#ff8fb1,#ffd98e);
+    background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:brillo 6s linear infinite;
+    filter:drop-shadow(0 0 25px rgba(255,92,138,.45));
+  }
+  .apodo{
+    font-family:'Great Vibes',cursive;font-size:clamp(40px,8vw,70px);color:#fff;
+    text-shadow:0 0 20px var(--rosa),0 0 40px rgba(255,92,138,.6);
+  }
+  @keyframes brillo{to{background-position:300% center}}
+
+  /* Corazón latiendo */
+  .corazon-grande{
+    width:120px;height:120px;margin:34px auto 10px;position:relative;
+    animation:latido 1.2s infinite;
+  }
+  .corazon-grande svg{width:100%;height:100%;filter:drop-shadow(0 0 22px #ff5c8a)}
+  @keyframes latido{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+
+  /* Tarjeta de dedicatoria */
+  .carta{
+    margin:40px auto 0;max-width:680px;padding:42px 34px;border-radius:26px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,194,212,.25);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
+    text-align:left;
+  }
+  .carta h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:44px;color:var(--rosa-claro);margin-bottom:16px}
+  #dedicatoria{font-size:17px;line-height:1.9;font-weight:300;min-height:220px;white-space:pre-line}
+  #dedicatoria::after{content:'|';color:var(--rosa);animation:parpadeo 1s infinite}
+  #dedicatoria.listo::after{content:''}
+  .firma{margin-top:22px;text-align:right;font-family:'Great Vibes',cursive;font-size:34px;color:var(--dorado);opacity:0;transition:opacity 1.5s}
+  .firma.visible{opacity:1}
+
+  /* Razones */
+  .titulo-sec{font-family:'Great Vibes',cursive;font-size:50px;margin:80px 0 26px;color:#fff;text-shadow:0 0 18px rgba(255,92,138,.6)}
+  .razones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+  .razon{
+    perspective:900px;height:170px;cursor:pointer;
+  }
+  .razon .giro{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+  .razon.volteada .giro{transform:rotateY(180deg)}
+  .cara{
+    position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .frente{background:linear-gradient(145deg,#ff5c8a,#b8255b);box-shadow:0 14px 30px rgba(255,92,138,.35)}
+  .frente span{font-size:44px}
+  .frente small{margin-top:8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.9}
+  .atras{background:rgba(255,255,255,.95);color:#7a1640;transform:rotateY(180deg);font-size:15px;font-weight:600;line-height:1.5}
+
+  /* Torta */
+  .torta-zona{margin-top:30px}
+  .torta{position:relative;width:240px;height:200px;margin:50px auto 18px}
+  .piso{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+  .p1{bottom:0;width:240px;height:80px;background:linear-gradient(#ff9ab8,#e05a86)}
+  .p2{bottom:72px;width:180px;height:70px;background:linear-gradient(#ffe1ea,#ffb6cb)}
+  .glaseado{position:absolute;bottom:128px;left:50%;transform:translateX(-50%);width:186px;height:20px;background:#fff;border-radius:20px}
+  .p1::before{content:'';position:absolute;top:30px;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 22px);opacity:.6}
+  .velas{position:absolute;bottom:144px;left:50%;transform:translateX(-50%);display:flex;gap:26px}
+  .vela{width:12px;height:46px;background:repeating-linear-gradient(45deg,#fff 0 6px,#ff8fb1 6px 12px);border-radius:3px;position:relative}
+  .llama{
+    position:absolute;left:50%;top:-24px;width:14px;height:22px;transform:translateX(-50%);
+    background:radial-gradient(ellipse at bottom,#fff 10%,#ffd98e 40%,#ff7a2f 80%);
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    box-shadow:0 0 18px #ffb347,0 0 40px rgba(255,179,71,.6);
+    animation:flama .15s infinite alternate;transition:opacity .4s, transform .4s;
+  }
+  .apagada .llama{opacity:0;transform:translateX(-50%) scale(.2)}
+  @keyframes flama{to{transform:translateX(-50%) scale(1.06,.94) rotate(2deg)}}
+
+  .boton{
+    margin-top:10px;padding:15px 36px;border:none;border-radius:50px;cursor:pointer;
+    font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;color:#fff;
+    background:linear-gradient(90deg,#ff5c8a,#ff8a5c);
+    box-shadow:0 12px 30px rgba(255,92,138,.5);transition:transform .2s, box-shadow .2s;
+  }
+  .boton:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 40px rgba(255,92,138,.65)}
+  #deseo{margin-top:22px;font-size:18px;color:var(--dorado);min-height:30px;opacity:0;transition:opacity 1s}
+  #deseo.visible{opacity:1}
+
+  footer{margin-top:90px;font-family:'Great Vibes',cursive;font-size:38px;color:var(--rosa-claro)}
+  footer p{font-family:'Poppins';font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:8px;opacity:.7}
+
+  /* Corazones al tocar */
+  .mini{position:fixed;pointer-events:none;z-index:30;font-size:22px;animation:subir 1.4s ease-out forwards}
+  @keyframes subir{to{transform:translate(var(--dx),-120px) scale(.4) rotate(var(--rot));opacity:0}}
+
+  #musica{position:fixed;bottom:18px;right:18px;z-index:15;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,194,212,.4);
+    background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<canvas id="fondo"></canvas>
+
+<!-- Pantalla de inicio con sobre -->
+<div id="intro">
+  <div class="sobre" id="sobre">
+    <div class="cuerpo"></div>
+    <div class="solapa"></div>
+    <div class="sello">💌</div>
+  </div>
+  <div class="toca">Toca la carta, mi amor</div>
+</div>
+
+<main>
+  <section class="aparece">
+    <p class="pre">Hoy es un día especial</p>
+    <h1>Feliz Cumpleaños</h1>
+    <div class="apodo">mi Blanconita</div>
+    <div class="corazon-grande">
+      <svg viewBox="0 0 32 29.6"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ab8"/><stop offset="1" stop-color="#ff2d6f"/></linearGradient></defs>
+      <path fill="url(#g)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/></svg>
+    </div>
+  </section>
+
+  <section class="carta aparece">
+    <h2>Para ti, mi amor</h2>
+    <div id="dedicatoria"></div>
+    <div class="firma" id="firma">Con todo mi amor, Ronal ♥</div>
+  </section>
+
+  <section class="aparece">
+    <h3 class="titulo-sec">Razones por las que te amo</h3>
+    <div class="razones" id="razones"></div>
+  </section>
+
+  <section class="torta-zona aparece">
+    <h3 class="titulo-sec">Pide un deseo</h3>
+    <div class="torta" id="torta">
+      <div class="velas">
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+        <div class="vela"><div class="llama"></div></div>
+      </div>
+      <div class="glaseado"></div>
+      <div class="piso p2"></div>
+      <div class="piso p1"></div>
+    </div>
+    <button class="boton" id="soplar">Sopla las velas 🎂</button>
+    <div id="deseo">✨ Que se cumplan todos tus sueños, y que yo esté a tu lado para verlos ✨</div>
+  </section>
+
+  <footer class="aparece">
+    Te amo, mi Blanconita
+    <p>hoy · mañana · siempre</p>
+  </footer>
+</main>
+
+<button id="musica" title="Música">🎵</button>
+
+<script>
+/* ---------- Texto de la dedicatoria (puedes editarlo) ---------- */
+const DEDICATORIA =
+`Hoy el mundo celebra el día en que llegó la persona más bonita que conozco.
+
+Gracias por tu risa, por tu paciencia y por convertir los días comunes en algo especial. Cada momento a tu lado se volvió mi lugar favorito.
+
+Que este nuevo año de vida te llene de alegría, de salud y de todo lo que sueñas… y que me dejes seguir caminando a tu lado para verlo.
+
+Feliz cumpleaños, mi Blanconita. Eres mi persona favorita.`;
+
+const RAZONES = [
+  ["😊","Tu sonrisa","Tu sonrisa me arregla cualquier día, por más gris que esté."],
+  ["🤍","Tu corazón","Tienes el corazón más noble y bonito que conozco."],
+  ["✨","Tu forma de ser","Contigo puedo ser yo mismo, sin miedo a nada."],
+  ["🌙","Nuestras charlas","Podría hablar contigo horas y horas sin cansarme."],
+  ["🫶","Tus abrazos","Tus abrazos son mi lugar seguro en el mundo."],
+  ["💍","Nuestro futuro","Porque cada plan que imagino, te incluye a ti."]
+];
+
+/* ---------- Fondo: corazones y destellos flotando ---------- */
+const cv = document.getElementById('fondo'), ctx = cv.getContext('2d');
+let W,H; const particulas=[];
+function tam(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener('resize',tam); tam();
+function dibujarCorazon(x,y,s,a,color){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha=a;ctx.fillStyle=color;
+  ctx.beginPath();ctx.moveTo(0,3);
+  ctx.bezierCurveTo(0,0,-5,-1,-5,3);ctx.bezierCurveTo(-5,6,0,8,0,11);
+  ctx.bezierCurveTo(0,8,5,6,5,3);ctx.bezierCurveTo(5,-1,0,0,0,3);
+  ctx.fill();ctx.restore();
+}
+for(let i=0;i<55;i++){
+  particulas.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    s:Math.random()*1.6+.5,v:Math.random()*.6+.2,a:Math.random()*.5+.15,
+    o:Math.random()*Math.PI*2,tipo:Math.random()<.65?'c':'e',
+    color:['#ff5c8a','#ff9ab8','#ffc2d4','#ffd98e'][Math.floor(Math.random()*4)]});
+}
+function animar(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of particulas){
+    p.y-=p.v; p.o+=.02; const x=p.x+Math.sin(p.o)*14;
+    if(p.y<-20){p.y=H+20;p.x=Math.random()*W}
+    if(p.tipo==='c') dibujarCorazon(x,p.y,p.s,p.a,p.color);
+    else{ctx.globalAlpha=p.a*(.5+.5*Math.sin(p.o*3));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,p.y,p.s,0,7);ctx.fill();}
+  }
+  ctx.globalAlpha=1; requestAnimationFrame(animar);
+}
+animar();
+
+/* ---------- Confeti de corazones ---------- */
+function lluviaCorazones(n=40){
+  const emojis=['💖','💕','💗','🌸','✨','💘','🎉'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const e=document.createElement('div');e.className='mini';
+      e.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      e.style.left=Math.random()*innerWidth+'px';e.style.top=(innerHeight*.5+Math.random()*innerHeight*.5)+'px';
+      e.style.fontSize=(18+Math.random()*22)+'px';
+      e.style.setProperty('--dx',(Math.random()*120-60)+'px');
+      e.style.setProperty('--rot',(Math.random()*90-45)+'deg');
+      e.style.animationDuration=(1.4+Math.random()*1.4)+'s';
+      document.body.appendChild(e);setTimeout(()=>e.remove(),3000);
+    },i*45);
+  }
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#intro')) return;
+  for(let i=0;i<5;i++){
+    const m=document.createElement('div');m.className='mini';m.textContent='💗';
+    m.style.left=e.clientX-10+'px';m.style.top=e.clientY-10+'px';
+    m.style.setProperty('--dx',(Math.random()*80-40)+'px');m.style.setProperty('--rot',(Math.random()*60-30)+'deg');
+    document.body.appendChild(m);setTimeout(()=>m.remove(),1500);
+  }
+});
+
+/* ---------- Abrir el sobre ---------- */
+const intro=document.getElementById('intro'), sobre=document.getElementById('sobre');
+sobre.addEventListener('click',()=>{
+  sobre.classList.add('abierto');
+  setTimeout(()=>{intro.classList.add('oculto');lluviaCorazones(50);iniciarMusica();},800);
+});
+
+/* ---------- Aparecer al hacer scroll ---------- */
+let escrito=false;
+const obs=new IntersectionObserver(ents=>{
+  ents.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('visible');
+      if(en.target.classList.contains('carta') && !escrito){escrito=true;escribir();}
+    }
+  });
+},{threshold:.25});
+document.querySelectorAll('.aparece').forEach(el=>obs.observe(el));
+
+/* ---------- Máquina de escribir ---------- */
+function escribir(){
+  const el=document.getElementById('dedicatoria');let i=0;
+  (function paso(){
+    if(i<DEDICATORIA.length){
+      el.textContent+=DEDICATORIA[i];
+      const c=DEDICATORIA[i++];
+      setTimeout(paso, c==='\n'?260:(c==='.'||c===','?180:32));
+    }else{el.classList.add('listo');document.getElementById('firma').classList.add('visible');}
+  })();
+}
+
+/* ---------- Tarjetas de razones ---------- */
+const cont=document.getElementById('razones');
+RAZONES.forEach(([ico,tit,txt])=>{
+  const d=document.createElement('div');d.className='razon';
+  d.innerHTML=`<div class="giro"><div class="cara frente"><span>${ico}</span><small>${tit}</small></div><div class="cara atras">${txt}</div></div>`;
+  d.addEventListener('click',()=>d.classList.toggle('volteada'));
+  cont.appendChild(d);
+});
+
+/* ---------- Soplar velas ---------- */
+document.getElementById('soplar').addEventListener('click',function(){
+  const t=document.getElementById('torta');
+  if(t.classList.contains('apagada')){t.classList.remove('apagada');this.textContent='Sopla las velas 🎂';document.getElementById('deseo').classList.remove('visible');return;}
+  t.classList.add('apagada');this.textContent='Encender otra vez 🕯️';
+  document.getElementById('deseo').classList.add('visible');lluviaCorazones(70);
+});
+
+/* ---------- Música suave (melodía de "Cumpleaños feliz" generada) ---------- */
+let audioCtx=null, sonando=false, timer=null;
+const notas=[[262,.75],[262,.25],[294,1],[262,1],[349,1],[330,2],[262,.75],[262,.25],[294,1],[262,1],[392,1],[349,2],
+[262,.75],[262,.25],[523,1],[440,1],[349,1],[330,1],[294,2],[466,.75],[466,.25],[440,1],[349,1],[392,1],[349,2.5]];
+function tocar(){
+  if(!sonando) return;
+  let t=audioCtx.currentTime+.1;const b=.42;
+  notas.forEach(([f,d])=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*b);
+    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+d*b+.05);t+=d*b;
+  });
+  timer=setTimeout(tocar,(t-audioCtx.currentTime+1.5)*1000);
+}
+function iniciarMusica(){
+  try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();sonando=true;tocar();document.getElementById('musica').textContent='🔊';}catch(e){}
+}
+document.getElementById('musica').addEventListener('click',e=>{
+  e.stopPropagation();
+  if(sonando){sonando=false;clearTimeout(timer);e.currentTarget.textContent='🔇';}
+  else iniciarMusica();
+});
+</script>
+</body>
+</html>
